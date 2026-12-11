@@ -11,6 +11,8 @@ public class Player_Controller : MonoBehaviour
 
     public float rotationSpeed = 10f;
 
+    public Gun_Manager gunManager;
+
     private void FixedUpdate()
     {
         // float horizontal = -_joystick.Horizontal;
@@ -49,7 +51,16 @@ public class Player_Controller : MonoBehaviour
             animator.SetInteger("Move", isMoving ? 1 : 0);
             animator.SetFloat("MoveX", isMoving ? local.x : 0f, 0.1f, Time.fixedDeltaTime);
             animator.SetFloat("MoveY", isMoving ? local.z : 1f, 0.1f, Time.fixedDeltaTime);
+
+        bool reloading = gunManager != null && gunManager.IsReloading;
+        if (lookDir.magnitude > 0.9f && !reloading)
+        {
             animator.SetBool("Shooting", isAiming);
+        }
+        else
+        {
+            animator.SetBool("Shooting", false);
+        }
 
     }
 }
